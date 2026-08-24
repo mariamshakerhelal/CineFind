@@ -1,0 +1,148 @@
+.app {
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  min-height: 78px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 170px 120px;
+  align-items: center;
+  gap: 20px;
+  padding: 0 48px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(11, 13, 18, 0.82);
+  backdrop-filter: blur(18px);
+}
+
+.navbar-logo {
+  color: var(--text);
+  font-size: 27px;
+  font-weight: 850;
+  letter-spacing: -1.4px;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-logo:hover {
+  opacity: 0.86;
+  transform: translateY(-1px);
+}
+
+.navbar-search {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar-search .search-bar-wrapper {
+  width: 100%;
+  max-width: 780px;
+}
+
+.navbar-category {
+  width: 170px;
+  min-width: 170px;
+}
+
+.navbar-category .category-filter {
+  width: 100%;
+}
+
+.theme-button {
+  justify-self: end;
+  height: 44px;
+  padding: 0 17px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.theme-button:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-border);
+  transform: translateY(-1px);
+}
+
+body[data-theme="light"] .navbar {
+  background: rgba(245, 246, 248, 0.86);
+}
+
+@media (max-width: 1100px) {
+  .navbar {
+    grid-template-columns: 180px minmax(0, 1fr) 150px 110px;
+    gap: 14px;
+    padding: 0 28px;
+  }
+
+  .navbar-category {
+    width: 150px;
+    min-width: 150px;
+  }
+
+  .navbar-search .search-bar-wrapper {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .navbar {
+    grid-template-columns: auto auto;
+    grid-template-rows: 60px auto;
+    gap: 12px 18px;
+    padding: 12px 24px;
+  }
+
+  .navbar-search {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  .navbar-category {
+    display: none;
+  }
+
+  .theme-button {
+    justify-self: end;
+  }
+
+  .navbar-search .search-bar-wrapper {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar {
+    grid-template-columns: 1fr auto;
+    padding: 12px 16px;
+  }
+
+  .navbar-logo {
+    font-size: 23px;
+  }
+
+  .navbar-search {
+    grid-column: 1 / -1;
+  }
+
+  .theme-button {
+    height: 40px;
+    padding: 0 13px;
+  }
+}

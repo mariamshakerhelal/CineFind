@@ -1,0 +1,225 @@
+.search-bar-wrapper {
+  position: relative;
+  width: 780px !important;
+  max-width: 780px !important;
+  min-width: 0;
+  flex: 0 0 780px;
+  box-sizing: border-box;
+  z-index: 100;
+}
+
+.search-bar {
+  position: relative;
+  width: 780px !important;
+  max-width: 780px !important;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  border: 1px solid var(--border-strong);
+  border-radius: 15px;
+  background: var(--surface);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.search-bar:focus-within {
+  border-color: var(--border-strong);
+}
+
+.search-bar input {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0 52px 0 20px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.search-bar input::placeholder {
+  color: var(--muted);
+}
+
+.search-clear {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.search-clear:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.search-suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0 !important;
+  right: auto !important;
+  width: 780px !important;
+  min-width: 780px !important;
+  max-width: 780px !important;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: 15px;
+  background: #ffffff;
+  color: #171922;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  animation: suggestionsIn 0.15s ease;
+  z-index: 1000;
+}
+
+body[data-theme="dark"] .search-suggestions {
+  background: #171922;
+  color: #ffffff;
+}
+
+.search-suggestion {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.search-suggestion:hover {
+  background: var(--surface-hover);
+}
+
+body[data-theme="light"] .search-suggestion:hover {
+  background: #f5f5f7;
+}
+
+.suggestion-poster {
+  width: 42px;
+  height: 60px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 7px;
+  background: var(--surface-hover);
+}
+
+.suggestion-poster img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.poster-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.suggestion-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.suggestion-title {
+  overflow: hidden;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.suggestion-year {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.search-status {
+  padding: 20px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 14px;
+}
+
+.search-hint {
+  padding: 11px 14px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.search-hint strong {
+  color: var(--text);
+}
+
+@keyframes suggestionsIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 850px) {
+  .search-bar-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+
+  .search-bar {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .search-suggestions {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .search-bar {
+    height: 52px;
+  }
+}
