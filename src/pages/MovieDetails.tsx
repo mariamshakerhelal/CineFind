@@ -11,6 +11,10 @@ function MovieDetails() {
 
   const movieId = Number(id);
 
+  const isValidMovieId =
+  Number.isInteger(movieId) && movieId > 0;
+
+  
   const {
     data: movie,
     isLoading,
@@ -18,7 +22,7 @@ function MovieDetails() {
   } = useQuery({
     queryKey: ["movieDetails", movieId],
     queryFn: () => getMovieDetails(movieId),
-    enabled: Number.isFinite(movieId),
+    enabled: isValidMovieId,
   });
 
   if (isLoading) {
@@ -36,7 +40,6 @@ function MovieDetails() {
       />
     );
   }
-
   const posterUrl =
     getImageUrl(movie.poster_path, "w500") ||
     "/placeholder.jpg";

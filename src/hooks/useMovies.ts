@@ -18,7 +18,7 @@ export function useMovies(
     queryKey: ["movieGenres"],
     queryFn: getMovieGenres,
   });
-
+  //the movie data required
   const moviesQuery = useQuery({
     queryKey: [
       "movies",
@@ -26,7 +26,7 @@ export function useMovies(
       selectedGenre,
       page,
     ],
-
+    //search + genre
     queryFn: async () => {
       if (
         trimmedSearch &&
@@ -51,7 +51,7 @@ export function useMovies(
           ),
         };
       }
-
+      //search
       if (trimmedSearch) {
         const data = await searchMovies(
           trimmedSearch,
@@ -66,7 +66,7 @@ export function useMovies(
           ),
         };
       }
-
+      //genre
       if (selectedGenre !== null) {
         const data = await getMoviesByGenre(
           selectedGenre,
@@ -81,7 +81,7 @@ export function useMovies(
           ),
         };
       }
-
+      //nth
       const data = await getPopularMovies(page);
 
       return {

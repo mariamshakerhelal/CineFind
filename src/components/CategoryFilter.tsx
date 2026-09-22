@@ -15,8 +15,7 @@ function CategoryFilter() {
     queryFn: getMovieGenres,
   });
 
-  const genres = data?.genres || [];
-
+  const genres = data?.genres ?? [];
   const handleChange = (
     event: React.ChangeEvent<HTMLSelectElement>
   ) => {
