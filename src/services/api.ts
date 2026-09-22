@@ -8,6 +8,12 @@ import {
 const API_KEY = process.env.REACT_APP_TMDB_API_KEY;
 const BASE_URL = "https://api.themoviedb.org/3";
 
+if (!API_KEY) {
+  throw new Error(
+    "TMDB API key is not configured."
+  );
+}
+
 export const getPopularMovies = async (
   page: number = 1
 ): Promise<MovieResponse> => {
@@ -24,12 +30,14 @@ export const getPopularMovies = async (
 
 export const searchMovies = async (
   query: string,
-  page: number = 1
+  page: number = 1,
+  signal?: AbortSignal
 ): Promise<MovieResponse> => {
   const response = await fetch(
     `${BASE_URL}/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(
       query
-    )}&page=${page}`
+    )}&page=${page}`,
+    { signal }
   );
 
   if (!response.ok) {
@@ -105,3 +113,4 @@ export const getMovieDetails = async (
 
   return response.json();
 };
+

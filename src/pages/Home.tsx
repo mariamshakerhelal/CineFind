@@ -1,7 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 import MovieCard from "../components/MovieCard";
 import Pagination from "../components/Pagination";
-import { useMovies } from "../components/useMovies";
+import { useMovies } from "../hooks/useMovies";
 import "../styles/Home.css";
 import Loading from "../components/Loading";
 import ErrorMessage from "../components/ErrorMessage";
@@ -13,15 +13,20 @@ function Home() {
   const search =
     searchParams.get("search") || "";
 
+  const pageParam = Number(searchParams.get("page"));
+  //page no. validation
   const page =
-    Number(searchParams.get("page")) || 1;
+    Number.isInteger(pageParam) && pageParam >= 1
+      ? pageParam
+      : 1;
 
   const genreParam =
-    searchParams.get("genre");
-
+    Number(searchParams.get("genre"));
+  //genre validation
   const selectedGenre =
-    genreParam
-      ? Number(genreParam)
+    Number.isInteger(genreParam) &&
+    genreParam > 0
+      ? genreParam
       : null;
 
   const {
@@ -55,10 +60,11 @@ function Home() {
           : "Popular Movies";
 
   const resultsEyebrow =
-    search.trim() ||
-    selectedGenreName
+    search.trim()
       ? "SEARCH RESULTS"
-      : "CURATED FOR YOU";
+      : selectedGenreName
+        ? "FILTERED MOVIES"
+        : "CURATED FOR YOU";
 
   const handlePageChange = (
     newPage: number
@@ -124,45 +130,31 @@ function Home() {
 
         {loading && (
           <Loading message="Finding something good..." />
-          )}
+        )}
 
         {!loading && error && (
           <ErrorMessage message={error} />
-)}
-        {!loading &&
-          !error &&
-          movies.length === 0 && (
-            <div className="status-message">
-              <h3>No movies found</h3>
-              <p>
-                Try another title or choose a
-                different category.
-              </p>
-            </div>
-          )}
+        )}
 
-        {!loading &&
-          !error &&
-          movies.length > 0 && (
-            <>
-              <div className="movie-list">
-                {movies.map((movie) => (
-                  <MovieCard
-                    key={movie.id}
-                    movie={movie}
-                  />
-                ))}
-              </div>
-
-              <Pagination
-                currentPage={page}
-                totalPages={totalPages}
-                onPageChange={
-                  handlePageChange
-                }
+        {!loading && !error && movies.length === 0 && (
+          <ErrorMessage message="No movies found." />
+        )}
+        {!loading && !error && movies.length > 0 && (
+          <div className="movie-list">
+            {movies.map((movie) => (
+              <MovieCard
+                key={movie.id}
+                movie={movie}
               />
-            </>
-          )}
+            ))}
+          </div>
+        )}
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+          onPageChange={
+          handlePageChange}
+        />
       </section>
     </main>
   );

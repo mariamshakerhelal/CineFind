@@ -20,22 +20,30 @@ interface ThemeProviderProps {
 }
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>(() => {
+    const savedTheme = localStorage.getItem("theme");
+
+    return savedTheme === "light" || savedTheme === "dark"
+      ? savedTheme
+      : "dark";
+  });
 
   useEffect(() => {
     document.body.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
   }, [theme]);
 
   const toggleTheme = () => {
-  setTheme((currentTheme) =>
-    currentTheme === "dark" ? "light" : "dark"
-  );
-};
+    setTheme((currentTheme) =>
+      currentTheme === "dark" ? "light" : "dark"
+    );
+  };
 
-const value = {
-  theme,
-  toggleTheme,
-};
+  const value = {
+    theme,
+    toggleTheme,
+  };
+
   return (
     <Theme.Provider value={value}>
       {children}
@@ -47,7 +55,9 @@ export function useTheme() {
   const context = useContext(Theme);
 
   if (!context) {
-    throw new Error("useTheme must be used inside ThemeProvider");
+    throw new Error(
+      "useTheme must be used inside ThemeProvider"
+    );
   }
 
   return context;
